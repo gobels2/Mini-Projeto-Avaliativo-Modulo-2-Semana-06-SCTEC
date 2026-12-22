@@ -1,5 +1,12 @@
 # Banco de Preços em Saúde — Dashboard analítico 2020–2026
 
+## O projeto em um minuto
+
+- **Pergunta:** nas compras públicas de medicamentos e materiais de saúde, quais registros têm preço muito acima do que outros compradores registraram para o mesmo item?
+- **Resultado:** 4.922 dos 342.697 registros (1,44%) têm preço de pelo menos 10 vezes a mediana do mesmo item na mesma unidade de fornecimento (grupos com 5 registros ou mais). Eles somam R$ 34,0 bi dos R$ 78,6 bi da base (43,3%), e um único registro responde por R$ 22,8 bi.
+- **Como ler:** preço atípico é indício para verificar, não prova de irregularidade.
+- **Como ver sem instalar nada:** as imagens das três páginas estão em [Dashboard](#10-dashboard). O Power BI Desktop só é necessário para abrir o projeto editável.
+
 Mini-Projeto Avaliativo do Módulo 2 — Semana 06
 Curso de Visualização de Dados e Business Intelligence — T2 (SCTEC)
 Aluno: **Leo Gobel**
@@ -57,12 +64,12 @@ responder.
 |---|---|---|
 | 1 | Como evoluiu o valor total registrado entre 2020 e 2026, e como se comporta o número de registros no período? | P1 — evolução anual |
 | 2 | Quais UFs, municípios e instituições concentram o maior volume financeiro, e esse ranking se sustenta sem os registros atípicos? | P2 + P3 |
-| 3 | Quais princípios ativos e dispositivos respondem pela maior parte do valor e da quantidade? | P1 — top 10 princípio ativo |
-| 4 | Quais fornecedores e fabricantes têm maior participação, e qual o grau de concentração? | P2 — fornecedores × fabricantes |
+| 3 | Quais princípios ativos e dispositivos respondem pela maior parte do valor e da quantidade? | P1 — top 12 princípios ativos e produtos por valor |
+| 4 | Quais fornecedores e fabricantes têm maior participação, e qual o grau de concentração? | P2 — top 10 fornecedores (fabricantes não têm visual próprio) |
 | 5 | Qual a modalidade de compra predominante, e o preço médio ponderado varia entre modalidades? | P1 — modalidade |
 | 6 | Para o mesmo produto e mesma unidade de fornecimento, qual a dispersão do preço unitário? | P3 — dispersão |
-| 7 | Quantos registros têm preço desproporcional à mediana do grupo comparável, e qual seu peso no total? | P3 — KPIs de atípicos |
-| 8 | Compras judiciais têm preço unitário diferente das administrativas? | Filtro `tipo_compra` |
+| 7 | Quantos registros têm preço desproporcional à mediana do grupo comparável, e qual seu peso no total? | P3 — filtro de registros atípicos e cascata do valor sinalizado |
+| 8 | Compras judiciais têm preço unitário diferente das administrativas? | P1 — preço médio: administrativa × judicial |
 
 ## 5. Procedimentos de download e concatenação
 
@@ -192,8 +199,6 @@ pago por unidade.
 
 ## 10. Dashboard
 
-<!-- As capturas são geradas na etapa de construção do dashboard -->
-
 ### Página 1 — Visão Geral
 ![Visão Geral](dashboard/img/p1-visao-geral.png)
 
@@ -226,8 +231,8 @@ interação que oferecem:
 | Rosca | Visão Geral / Geografia | Composição por tipo de produto e por esfera |
 | Área | Visão Geral | Série do preço unitário médio ponderado |
 
-Segmentações sincronizadas de Ano, UF, Esfera, Modalidade, Tipo de produto e
-Flag de preço atípico.
+A única segmentação do dashboard está na página 3: a do flag de preço atípico.
+Os seis cartões do topo são os mesmos nas três páginas.
 
 ## 11. Principais análises e descobertas
 
@@ -238,8 +243,8 @@ valor total.
 
 **O ranking de UF se inverte quando os atípicos saem.** Com eles, o Paraná
 lidera com R$ 29,2 bi. Sem eles, São Paulo lidera com R$ 20,1 bi e o Paraná cai
-para R$ 5,6 bi — sexta posição em valor. O Paraná só aparece como maior
-comprador do país por causa daquele registro.
+para R$ 5,6 bi, na segunda posição, pouco à frente do Ceará (R$ 5,4 bi). O
+Paraná só aparece como maior comprador do país por causa daquele registro.
 
 **Os atípicos são 1,44% das linhas e 43,3% do dinheiro.** São 4.922 registros
 carregando R$ 34,0 bi. Excluí-los derruba o preço unitário médio ponderado de
@@ -256,8 +261,10 @@ dentro da mesma unidade SERINGA** — essa não tem explicação de apresentaç�
 Foi por isso que o grupo de comparação usa `codigo_br` **e**
 `unidade_fornecimento`, e não só o código.
 
-**O volume de registros despencou após 2022**, de 88.991 para 31.992 (−64%),
-enquanto o valor registrado continuou subindo. Menos registros, cada um maior.
+**O volume de registros despencou após 2022**, de 88.991 para 31.992 (−64%), e o
+valor registrado caiu junto, de R$ 16,9 bi em 2022 para R$ 4,9 bi em 2023. Depois
+o valor subiu para R$ 9,0 bi em 2024 e R$ 34,9 bi em 2025. Sem os registros
+atípicos, o valor de 2025 fica em R$ 8,3 bi.
 
 ## 12. Recomendações
 
@@ -350,6 +357,7 @@ ISO; ler como pt-BR multiplicaria os valores por dez).
 │   └── img/                         capturas das três páginas
 └── docs/
     ├── perfil_discrepancias.md      relatório gerado por script
+    ├── medir_roteiro.py             estima a duração do roteiro do vídeo (o roteiro não está no repositório)
     └── planejamento/
         ├── documento-de-projeto/     escopo, decisões e critérios de aceite
         └── plano-de-implementacao/   as tarefas, na ordem em que foram feitas
